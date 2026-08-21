@@ -37,8 +37,8 @@ def fetch_posts(config: dict, limit: int) -> None:
 
     scweet = Scweet(cookies={"auth_token": config["auth_token"], "ct0": config["ct0"]})
 
-    scweet.search(
-        "from:" + config["username"],
+    scweet.get_profile_tweets(
+        [config["username"]],
         limit=limit,
         save=True,
         save_format="json",
